@@ -6,17 +6,17 @@ os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["RATE_LIMIT_PER_MINUTE"] = "100000"
 os.environ["AUTH_RATE_LIMIT_PER_MINUTE"] = "100000"
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy.orm import sessionmaker  # noqa: E402
-from sqlalchemy.pool import StaticPool  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
-import app.models  # noqa: E402,F401
-from app.core.security import hash_password  # noqa: E402
-from app.db.base import Base  # noqa: E402
-from app.db.session import get_db, make_engine  # noqa: E402
-from app.main import app, create_app  # noqa: E402
-from app.models import Role, User  # noqa: E402
+import app.models
+from app.core.security import hash_password
+from app.db.base import Base
+from app.db.session import get_db, make_engine
+from app.main import app, create_app
+from app.models import Role, User
 
 API = "/api/v1"
 CUSTOMER_PW = "Passw0rd-long"
