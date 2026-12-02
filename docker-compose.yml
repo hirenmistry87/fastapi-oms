@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in your shell or .env (>= 32 chars)}
+      ALLOWED_HOSTS: '["localhost","127.0.0.1"]'
+    volumes:
+      - oms-data:/data
+volumes:
+  oms-data:
