@@ -2,7 +2,7 @@
 import base64
 import hashlib
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import bcrypt
@@ -41,7 +41,7 @@ def create_token(subject: int | str, token_type: TokenType) -> str:
         if token_type == "access"
         else timedelta(days=s.refresh_token_expire_days)
     )
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": str(subject),
         "type": token_type,
